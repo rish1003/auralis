@@ -1,0 +1,18 @@
+{
+  "theme_mode": "Dark",
+  "focus_minutes": 28,
+  "reminders": true,
+  "monitoring": true,
+  "compact_sidebar": true,
+  "blocked_apps": [
+    "Discord.exe",
+    "Chrome.exe",
+    "Spotify.exe"
+  ],
+  "blocked_websites": [
+    "youtube.com",
+    "instagram.com",
+    "reddit.com"
+  ],
+  "music_folder": "C:\\Users\\rishi\\Documents\\Codex\\2026-04-22-can-you-build-pyqt-frontend\\calming_songs"
+}
