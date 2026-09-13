@@ -1,88 +1,212 @@
 # Auralis
 
-### AI-Powered Productivity & Wellbeing System
+### An Intelligent Productivity & Wellbeing System
 
-Auralis is a desktop productivity assistant that brings **task planning, intelligent scheduling, focused work sessions, real-time wellbeing monitoring, distraction control, and productivity analytics** into one unified application.
+> **Plan gently. Focus clearly.**
 
-Instead of treating productivity as simply completing a checklist, Auralis is designed to support the complete workflow — from deciding **what to work on** to understanding **how effectively and sustainably the work was done**.
+Auralis is a desktop productivity and wellbeing system designed to bring **task planning, intelligent scheduling, focused execution, real-time computer vision monitoring, distraction control, and productivity analytics** into a single workflow.
+
+Unlike conventional productivity applications that treat task management, timers, and analytics as separate features, Auralis follows a **closed-loop productivity model**:
+
+**Plan → Schedule → Focus → Monitor → Adapt → Analyze**
+
+The system operates locally on the user's device and is designed around modular components for real-time interaction, privacy, and maintainability.
 
 ---
 
-## Features
+## Overview
 
-### Intelligent Task Management
+Traditional productivity tools often rely on manually created schedules and fixed timers. This can result in unrealistic workloads, missed deadlines, excessive distractions, and poor awareness of fatigue or declining focus.
 
-Create and manage tasks with:
+Auralis addresses this by integrating:
+
+- Task management
+- Priority- and deadline-aware scheduling
+- Structured focus sessions
+- Real-time computer vision monitoring
+- Gesture-based interaction
+- Fatigue and behavioural signal detection
+- Mobile-phone distraction detection
+- Application and website blocking
+- Gesture-controlled media playback
+- Productivity analytics
+- Break recommendations
+
+The result is a unified environment where the system doesn't just tell the user **what to work on**, but also helps manage **how the work is executed**.
+
+---
+
+## Key Features
+
+### Task Management
+
+Create, edit, organize, and delete tasks with information such as:
 
 - Task title
+- Description
+- Estimated duration
+- Remaining duration
 - Deadline
 - Priority
-- Estimated duration
 
-Tasks are used as inputs to the scheduling system to create a structured work plan.
+Task progress is updated as focus sessions and scheduled blocks are completed.
 
-### Smart Schedule Generation
+---
 
-Auralis uses a **hybrid priority-based scheduling algorithm** to generate realistic schedules from tasks, deadlines, durations, and user preferences.
+### Intelligent Scheduling
 
-This helps distribute work according to urgency and available working time rather than relying on a simple static to-do list.
+Auralis includes a priority-based, constraint-aware scheduling engine.
+
+The scheduler considers:
+
+- Task priority
+- Deadline proximity
+- Remaining workload
+- Daily work capacity
+- User-defined scheduling weights
+
+Tasks are divided into manageable work chunks and allocated across available days and time slots.
+
+The scheduling process includes:
+
+1. Collect active tasks
+2. Check workload feasibility
+3. Calculate task scores
+4. Rank tasks
+5. Divide work into chunks
+6. Allocate daily capacity
+7. Assign time slots
+8. Generate scheduled blocks
+
+This allows large tasks to be distributed across multiple sessions rather than requiring them to be completed in one block.
+
+---
 
 ### Focus Sessions
 
-Schedules are converted into dedicated focus sessions where users can:
+Scheduled work can be converted into structured focus sessions.
 
-- Start sessions
-- Pause and resume sessions
-- End sessions
-- Track session progress
+The focus system supports:
 
-Focus sessions act as the execution layer of the productivity workflow.
+- Start
+- Pause
+- Resume
+- Completion
+- Real-time timer tracking
+- Task progress tracking
+- Session history
 
-### Computer Vision-Based Monitoring
+Remaining task duration is updated as work is completed.
 
-Auralis uses the user's webcam to monitor behavior during focus sessions.
+---
 
-Using **OpenCV and MediaPipe**, the system supports:
+### Computer Vision Monitoring
 
-- Gesture recognition
-- Fatigue detection
-- Posture monitoring
+Auralis uses the webcam for real-time behavioural monitoring.
 
-These signals allow the application to respond to changes in user engagement during work.
+The vision pipeline uses:
 
-### Gesture-Based Media Control
+- **OpenCV** for video frame capture and processing
+- **MediaPipe** for hand, face, and pose landmarks
+- **TensorFlow Lite** for object detection
 
-Users can control media during focus sessions through recognized gestures.
+The system extracts:
 
-Supported controls include:
+- Hand landmarks
+- Face landmarks
+- Pose landmarks
+- Eye openness
+- Mouth opening
+- Hand-to-face distance
+- Head and shoulder alignment
 
-- Play
-- Next
-- Previous
+These signals are processed over multiple frames to reduce noise and generate meaningful behavioural events.
 
-Media functionality is integrated through a Media API.
+---
+
+### Fatigue & Behaviour Detection
+
+Auralis monitors behavioural signals associated with reduced focus or fatigue, including:
+
+- Eye closure
+- Yawning
+- Eye rubbing
+- Nail biting
+- Slouching
+- Loss of engagement
+- User presence/absence
+
+When signals persist beyond defined thresholds, the system can generate behavioural or fatigue events and use them as inputs for the focus workflow.
+
+---
+
+### Gesture-Based Controls
+
+Users can interact with parts of Auralis without manually clicking the interface.
+
+Current gesture mappings include:
+
+| Gesture | Action |
+|---|---|
+| Open palm | Start session |
+| Fist | Pause session |
+| Thumbs up | Play media |
+| Peace sign | Mute sound |
+| Call gesture | Mute notifications |
+| Swipe | Navigate media |
+
+Gestures are validated across multiple frames to reduce accidental activation.
+
+---
 
 ### Distraction Control
 
-Auralis provides a configurable blocklist for distracting applications and websites.
+Auralis includes an active focus guard that helps reduce digital distractions during focus sessions.
 
-Configured distractions are automatically controlled when a focus session begins, helping users maintain a focused working environment.
+It can:
 
-### Break Recommendations
+- Block selected applications
+- Monitor restricted websites
+- Close detected distracting browser sessions
+- Detect mobile-phone usage through computer vision
+- Generate distraction alerts
 
-Auralis incorporates wellbeing into the productivity workflow.
+The focus guard runs continuously during an active focus session.
 
-When fatigue or prolonged work is detected, the system can recommend breaks and provide guided break activities.
+---
+
+### Media Control
+
+Media playback can be controlled through the application and gesture interactions.
+
+Supported actions include:
+
+- Play
+- Pause
+- Next track
+- Previous track
+- Mute audio
+- Mute notifications
+
+This allows users to control their work environment without leaving a focus session.
+
+---
 
 ### Productivity Analytics
 
-The application records productivity-related data and provides insights into work patterns.
+Auralis records information from multiple parts of the system and uses it to generate productivity insights.
 
-Analytics include:
+Tracked information includes:
 
-- Productivity trends
-- Focus-session data
-- Break patterns
-- Performance insights
-- Weekly productivity reports
+- Total focus time
+- Completed sessions
+- Session completion rate
+- Scheduled work blocks
+- Task completion
+- Fatigue events
+- Distraction events
+- Behavioural patterns
 
+This creates a feedback loop between actual work behaviour and productivity planning.
+
+---
